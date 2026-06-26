@@ -1,0 +1,143 @@
+<html>
+
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+<h1>
+Employee Management System
+</h1>
+
+
+<input id="name"
+placeholder="Employee Name">
+
+
+<input id="email"
+placeholder="Email">
+
+
+<input id="position"
+placeholder="Position">
+
+
+<button onclick="add()">
+Add Employee
+</button>
+
+
+<h2>Employee List</h2>
+
+
+<ul id="list"></ul>
+
+
+
+<script>
+
+
+function add(){
+
+
+fetch(
+"http://localhost:5000/add",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+
+body:JSON.stringify({
+
+name:name.value,
+email:email.value,
+position:position.value
+
+})
+
+
+}
+
+)
+.then(
+()=>alert("Added")
+)
+
+
+}
+
+
+
+function load(){
+
+
+fetch(
+"http://localhost:5000/employees"
+)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+
+list.innerHTML="";
+
+
+data.forEach(e=>{
+
+
+list.innerHTML +=
+`
+<li>
+
+${e.name} 
+${e.position}
+
+
+<button onclick="del('${e._id}')">
+Delete
+</button>
+
+</li>
+`
+
+
+})
+
+
+})
+
+
+}
+
+
+function del(id){
+
+
+fetch(
+"http://localhost:5000/delete/"+id,
+{
+method:"DELETE"
+}
+
+)
+.then(load)
+
+}
+
+
+load();
+
+
+</script>
+
+
+</body>
+</html>
